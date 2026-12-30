@@ -1,10 +1,11 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SILKYSINGZ GEOAI | The Gambia Spatial Intelligence</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SILKYSINGZ GEOAI | Gambia Spatial Intelligence</title>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -12,64 +13,57 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 
 <style>
-:root {
-  --red:#CE1126;
-  --blue:#0C1C8C;
-  --green:#3A7728;
-  --ink:#17243a;
-  --muted:#718096;
-  --line:#e2e8f0;
-  --panel:#ffffff;
-  --bg:#f1f5f9;
+:root{
+ --red:#CE1126;--blue:#0C1C8C;--green:#3A7728;
+ --ink:#17243a;--muted:#718096;--line:#e2e8f0;
+ --bg:#f1f5f9;--white:#fff;
 }
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;font-family:Inter,Arial,sans-serif;color:var(--ink);background:var(--bg)}
-.app{height:100vh;display:grid;grid-template-columns: minmax(280px,1fr) minmax(400px,1fr) minmax(280px,1fr);gap:8px;padding:8px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column}
-.panel-scroll{overflow-y:auto;min-height:0;padding:16px}
-.map-panel{position:relative;overflow:hidden}
-.panel-head{padding:16px;border-bottom:1px solid var(--line);background:#fff;flex-shrink:0}
-.brand{font-size:12px;font-weight:900;letter-spacing:1.4px;color:var(--red)}
-h1{font-size:17px;line-height:1.35;margin:7px 0 3px}
-h2{font-size:13px;margin:0 0 12px;text-transform:uppercase;letter-spacing:.6px}
-h3{font-size:12px;margin:17px 0 8px}
-.sub{font-size:11px;color:var(--muted);line-height:1.5}
+html,body{margin:0;width:100%;height:100%;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.app{height:100vh;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:8px}
+.panel{background:white;border:1px solid var(--line);border-radius:11px;min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.head{padding:15px;border-bottom:1px solid var(--line);flex-shrink:0}
+.scroll{padding:15px;overflow-y:auto;min-height:0}
+.brand{font-size:11px;font-weight:900;letter-spacing:1.4px;color:var(--red)}
+h1{font-size:17px;margin:7px 0 4px;line-height:1.3}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.5px;margin:0 0 10px}
+h3{font-size:11px;margin:14px 0 7px}
+.sub{font-size:10px;color:var(--muted);line-height:1.5}
 .section{padding:13px 0;border-bottom:1px solid var(--line)}
-label{display:block;font-size:11px;font-weight:700;margin:10px 0 5px;color:#34445b}
-select,input[type=file],input[type=text]{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;font-size:12px;color:var(--ink)}
-button{border:0;border-radius:7px;padding:10px 12px;font-size:11px;font-weight:800;cursor:pointer}
+label{display:block;font-size:11px;font-weight:bold;margin:9px 0 5px}
+select,input[type=file]{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:6px;background:white;font-size:11px}
+input[type=checkbox]{margin-right:5px}
+button{border:0;border-radius:6px;padding:10px;font-size:10px;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.45;cursor:not-allowed}
-.primary{background:var(--blue);color:#fff;width:100%;margin-top:12px}
+.primary{background:var(--blue);color:white;width:100%;margin-top:10px}
 .secondary{background:#edf2f7;color:#24364d}
-.danger{background:#fff0f0;color:#b42332}
-.btn-row{display:flex;gap:7px;margin-top:8px}
-.btn-row button{flex:1}
-.status{padding:10px;background:#f1f5f9;border-radius:7px;font-size:11px;line-height:1.5;color:#334155;margin-top:10px;overflow-wrap:anywhere}
-.status.good{background:#ecfdf3;color:#067647}
-.status.warn{background:#fff7ed;color:#9a3412}
-.status.error{background:#fff1f2;color:#be123c}
-.small-note{font-size:10px;color:var(--muted);line-height:1.5;margin-top:7px}
-.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.kpi{padding:12px;border:1px solid var(--line);border-radius:9px;background:#fff}
-.kpi .value{font-size:21px;font-weight:900;color:var(--blue);margin:5px 0}
-.kpi .name{font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase}
-.kpi .detail{font-size:10px;color:var(--muted)}
-.chart-box{height:210px;margin:12px 0 20px}
-#map{height:100%;width:100%;background:#e8edf2}
-.map-top{position:absolute;z-index:500;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
-.map-chip{background:#fff;padding:8px 11px;border-radius:7px;box-shadow:0 2px 9px #0002;font-size:10px;font-weight:800;max-width:70%;pointer-events:auto}
-.map-actions{display:flex;gap:5px;pointer-events:auto}
-.map-actions button{background:#fff;box-shadow:0 2px 8px #0002;padding:8px}
-.legend{position:absolute;z-index:500;bottom:20px;left:12px;background:#fff;padding:10px 12px;border-radius:8px;box-shadow:0 2px 10px #0002;font-size:10px;line-height:1.8}
+.btnrow{display:flex;gap:7px;margin-top:8px}
+.btnrow button{flex:1}
+.status{padding:9px;border-radius:6px;background:#f1f5f9;font-size:10px;line-height:1.5;margin-top:8px;overflow-wrap:anywhere}
+.good{background:#ecfdf3;color:#067647}
+.warn{background:#fff7ed;color:#9a3412}
+.error{background:#fff1f2;color:#be123c}
+.note{font-size:10px;color:var(--muted);line-height:1.5;margin-top:6px}
+.map-panel{position:relative;overflow:hidden}
+#map{width:100%;height:100%;background:#e5e7eb}
+.mapbar{position:absolute;z-index:500;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:5px;pointer-events:none}
+.maptitle,.mapbar button{background:white;padding:9px;border-radius:6px;box-shadow:0 2px 7px #0002;font-size:10px;font-weight:bold}
+.maptitle{max-width:75%;pointer-events:auto}
+.mapbar button{pointer-events:auto}
+.legend{position:absolute;z-index:500;bottom:18px;left:10px;background:white;padding:10px;border-radius:7px;font-size:10px;line-height:1.8;box-shadow:0 2px 8px #0002}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
-.footer{font-size:10px;line-height:1.6;color:var(--muted);padding:13px 0;margin-top:15px}
-.tag{display:inline-block;padding:4px 7px;border-radius:5px;background:#eef2ff;color:var(--blue);font-size:9px;font-weight:800;margin:2px}
-.loading{display:inline-block;width:11px;height:11px;border:2px solid #cbd5e1;border-top-color:var(--blue);border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:6px}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:950px){
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.kpi{border:1px solid var(--line);border-radius:7px;padding:10px}
+.kpi strong{display:block;font-size:19px;color:var(--blue);margin:5px 0}
+.kpi span{font-size:9px;color:var(--muted);text-transform:uppercase;font-weight:bold}
+.chart{height:190px;margin:10px 0 20px}
+table{width:100%;border-collapse:collapse;font-size:10px}
+td,th{text-align:left;padding:7px 5px;border-bottom:1px solid var(--line)}
+th{color:var(--muted)}
+.footer{font-size:10px;color:var(--muted);line-height:1.6;padding:13px 0}
+@media(max-width:900px){
  .app{height:auto;min-height:100vh;grid-template-columns:1fr;grid-template-rows:auto 65vh auto}
- .panel{min-height:400px}
- .map-panel{min-height:65vh}
+ .panel{min-height:400px}.map-panel{min-height:65vh}
 }
 </style>
 </head>
@@ -77,1385 +71,1054 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <body>
 <div class="app">
 
-<!-- LEFT: CONTROLS -->
+<!-- LEFT PANEL -->
 <aside class="panel">
-  <div class="panel-head">
-    <div class="brand">SILKYSINGZ GEOAI</div>
-    <h1>THE GAMBIA | SPATIAL INTELLIGENCE</h1>
-    <div class="sub">Administrative analysis • OpenStreetMap extraction • Selected-area spatial filtering</div>
+ <div class="head">
+  <div class="brand">SILKYSINGZ GEOAI</div>
+  <h1>THE GAMBIA | SPATIAL INTELLIGENCE</h1>
+  <div class="sub">Census EA analysis • OpenStreetMap • Infrastructure mapping</div>
+ </div>
+
+ <div class="scroll">
+
+  <div class="section">
+   <h2>01 | Census EA dataset</h2>
+   <div class="sub">GitHub source: Census_EAs_Geo.json</div>
+   <button class="secondary" id="loadBtn" style="width:100%;margin-top:8px">LOAD NATIONAL EA DATA</button>
+   <div class="status" id="dataStatus">Waiting for EA data.</div>
   </div>
 
-  <div class="panel-scroll">
+  <div class="section">
+   <h2>02 | Administrative selection</h2>
+   <label>LGA</label>
+   <select id="lga" disabled><option value="">Load EA data first</option></select>
 
-    <div class="section">
-      <h2>01 | Census EA dataset</h2>
-      <div class="sub">Source: Census_EAs_Geo.json from the Gambia Spatial Intelligence GitHub repository.</div>
-      <div class="btn-row">
-        <button class="secondary" id="loadDataBtn">LOAD EA DATA</button>
-        <button class="secondary" id="resetBtn">RESET</button>
-      </div>
-      <div id="dataStatus" class="status">Waiting to load the national Enumeration Area dataset.</div>
-    </div>
+   <label>District</label>
+   <select id="district" disabled><option value="">All districts</option></select>
 
-    <div class="section">
-      <h2>02 | Administrative selection</h2>
+   <label>Ward</label>
+   <select id="ward" disabled><option value="">All wards</option></select>
 
-      <label for="lgaSelect">LGA / Administrative area</label>
-      <select id="lgaSelect" disabled>
-        <option value="">Load EA data first</option>
-      </select>
+   <label>Enumeration Area</label>
+   <select id="ea" disabled><option value="">All EAs</option></select>
 
-      <label for="districtSelect">District</label>
-      <select id="districtSelect" disabled>
-        <option value="">All districts</option>
-      </select>
-
-      <label for="wardSelect">Ward</label>
-      <select id="wardSelect" disabled>
-        <option value="">All wards</option>
-      </select>
-
-      <label for="eaSelect">Enumeration Area (EA)</label>
-      <select id="eaSelect" disabled>
-        <option value="">All EAs</option>
-      </select>
-
-      <div class="small-note">
-        The selected boundary is constructed from the actual EA polygons. The bounding box is used only to limit the OSM request; it is not used as the final spatial filter.
-      </div>
-      <div id="selectionStatus" class="status">Select an LGA to begin.</div>
-    </div>
-
-    <div class="section">
-      <h2>03 | OpenStreetMap data</h2>
-      <div class="sub">Extract mapped features from OpenStreetMap within the selected boundary.</div>
-
-      <label><input type="checkbox" class="osm-type" value="roads" checked> Roads and streets</label>
-      <label><input type="checkbox" class="osm-type" value="buildings" checked> Buildings</label>
-      <label><input type="checkbox" class="osm-type" value="amenities" checked> Amenities and services</label>
-      <label><input type="checkbox" class="osm-type" value="waterways" checked> Waterways</label>
-
-      <button class="primary" id="runBtn" disabled>RUN SELECTED-AREA ANALYSIS</button>
-      <div id="runStatus" class="status">Load the EA dataset and select an LGA before running the analysis.</div>
-
-      <div class="small-note">
-        OSM coverage depends on community mapping. Missing features do not necessarily mean that a facility or road does not exist.
-      </div>
-    </div>
-
-    <div class="section">
-      <h2>04 | Upload additional spatial data</h2>
-      <label for="uploadGeojson">Upload GeoJSON</label>
-      <input type="file" id="uploadGeojson" accept=".geojson,.json,application/geo+json,application/json">
-      <div class="small-note">
-        Uploaded points, lines and polygons are spatially filtered or clipped to the selected boundary before being displayed.
-      </div>
-      <div id="uploadStatus" class="status">No additional dataset uploaded.</div>
-    </div>
-
-    <div class="section">
-      <h2>05 | Map display</h2>
-      <label for="basemapSelect">Basemap</label>
-      <select id="basemapSelect">
-        <option value="osm">OpenStreetMap</option>
-        <option value="satellite">Esri Satellite</option>
-        <option value="hybrid">Esri Hybrid</option>
-        <option value="terrain">Esri Terrain</option>
-        <option value="light">Carto Light</option>
-        <option value="dark">Carto Dark</option>
-      </select>
-
-      <label><input type="checkbox" id="showRoads" checked> Show roads</label>
-      <label><input type="checkbox" id="showBuildings" checked> Show buildings</label>
-      <label><input type="checkbox" id="showPoints" checked> Show amenities</label>
-      <label><input type="checkbox" id="showWater" checked> Show waterways</label>
-      <label><input type="checkbox" id="showUploaded" checked> Show uploaded data</label>
-    </div>
-
-    <div class="section">
-      <h2>06 | Export</h2>
-      <div class="btn-row">
-        <button class="secondary" id="exportBtn">EXPORT GEOJSON</button>
-        <button class="secondary" id="exportEAButton">EXPORT SELECTED EAs</button>
-      </div>
-      <div class="small-note">Exports contain the selected-area results, not unfiltered national OSM features.</div>
-    </div>
-
-    <div class="footer">
-      Produced by Ansu Singhateh<br>
-      GIS Analyst | GIS / Cartography Unit<br>
-      Gambia Bureau of Statistics<br>
-      SILKYSINGZ GEOAI • Research and educational use
-    </div>
+   <div class="status" id="selectionStatus">Select an LGA.</div>
+   <div class="note">Changing the selection clears old extracted data. OSM features are clipped or filtered against the selected polygon geometry.</div>
   </div>
+
+  <div class="section">
+   <h2>03 | OSM extraction</h2>
+   <label><input type="checkbox" class="osm" value="roads" checked> Roads and streets</label>
+   <label><input type="checkbox" class="osm" value="buildings" checked> Buildings</label>
+   <label><input type="checkbox" class="osm" value="amenities" checked> Amenities and services</label>
+   <label><input type="checkbox" class="osm" value="waterways" checked> Waterways</label>
+
+   <button class="primary" id="runBtn" disabled>RUN SPATIAL ANALYSIS</button>
+   <div class="status" id="runStatus">Load the EA dataset and select an area.</div>
+  </div>
+
+  <div class="section">
+   <h2>04 | Road data diagnostics</h2>
+   <div class="kpis">
+    <div class="kpi"><span>Raw OSM roads</span><strong id="rawRoads">0</strong></div>
+    <div class="kpi"><span>Clipped roads</span><strong id="clipRoads">0</strong></div>
+    <div class="kpi"><span>Raw road length</span><strong id="rawRoadLength">0 km</strong></div>
+    <div class="kpi"><span>Clipped length</span><strong id="clipRoadLength">0 km</strong></div>
+   </div>
+   <div class="status" id="roadStatus">No road extraction has been performed.</div>
+  </div>
+
+  <div class="section">
+   <h2>05 | Additional GeoJSON</h2>
+   <input type="file" id="upload" accept=".geojson,.json">
+   <div class="status" id="uploadStatus">No uploaded data.</div>
+  </div>
+
+  <div class="section">
+   <h2>06 | Map layers</h2>
+   <label>Basemap</label>
+   <select id="basemap">
+    <option value="osm">OpenStreetMap</option>
+    <option value="satellite">Esri Satellite</option>
+    <option value="hybrid">Esri Hybrid</option>
+    <option value="terrain">Esri Terrain</option>
+    <option value="light">Carto Light</option>
+    <option value="dark">Carto Dark</option>
+   </select>
+   <label><input type="checkbox" id="showRoads" checked> Roads</label>
+   <label><input type="checkbox" id="showBuildings" checked> Buildings</label>
+   <label><input type="checkbox" id="showAmenities" checked> Amenities</label>
+   <label><input type="checkbox" id="showWater" checked> Waterways</label>
+   <label><input type="checkbox" id="showUploaded" checked> Uploaded data</label>
+  </div>
+
+  <div class="section">
+   <h2>07 | Export</h2>
+   <div class="btnrow">
+    <button class="secondary" id="exportGeo">EXPORT GEOJSON</button>
+    <button class="secondary" id="exportEA">EXPORT EAs</button>
+   </div>
+  </div>
+
+  <div class="footer">
+   Produced by Ansu Singhateh<br>
+   GIS Analyst | GIS / Cartography Unit<br>
+   Gambia Bureau of Statistics<br>
+   SILKYSINGZ GEOAI • Research and educational use
+  </div>
+ </div>
 </aside>
 
-<!-- CENTRE: MAP -->
+<!-- MAP -->
 <main class="panel map-panel">
-  <div id="map"></div>
-  <div class="map-top">
-    <div class="map-chip" id="mapTitle">THE GAMBIA | SELECT AN ADMINISTRATIVE AREA</div>
-    <div class="map-actions">
-      <button id="fitBtn" title="Zoom to selected area">FIT</button>
-      <button id="clearBtn" title="Clear extracted features">CLEAR</button>
-    </div>
-  </div>
-  <div class="legend">
-    <div><span class="dot" style="background:#CE1126"></span>Selected boundary</div>
-    <div><span class="dot" style="background:#2563eb"></span>Roads</div>
-    <div><span class="dot" style="background:#f59e0b"></span>Buildings</div>
-    <div><span class="dot" style="background:#16a34a"></span>Amenities</div>
-    <div><span class="dot" style="background:#06b6d4"></span>Waterways</div>
-  </div>
+ <div id="map"></div>
+ <div class="mapbar">
+  <div class="maptitle" id="mapTitle">THE GAMBIA | SELECT AN AREA</div>
+  <button id="fitBtn">FIT AREA</button>
+  <button id="clearBtn">CLEAR DATA</button>
+ </div>
+ <div class="legend">
+  <div><i class="dot" style="background:#CE1126"></i>Selected boundary</div>
+  <div><i class="dot" style="background:#2563eb"></i>Roads</div>
+  <div><i class="dot" style="background:#f59e0b"></i>Buildings</div>
+  <div><i class="dot" style="background:#16a34a"></i>Amenities</div>
+  <div><i class="dot" style="background:#06b6d4"></i>Waterways</div>
+ </div>
 </main>
 
-<!-- RIGHT: ANALYTICS -->
+<!-- ANALYTICS -->
 <aside class="panel">
-  <div class="panel-head">
-    <div class="brand">GBoS GEOAI | ANALYTICS</div>
-    <h1>SELECTED-AREA SPATIAL PROFILE</h1>
-    <div class="sub" id="analyticsSubtitle">Statistics will update from the selected EA boundary and clipped spatial features.</div>
+ <div class="head">
+  <div class="brand">GBoS GEOAI | ANALYTICS</div>
+  <h1>SELECTED-AREA SPATIAL PROFILE</h1>
+  <div class="sub" id="areaSubtitle">Select an administrative area.</div>
+ </div>
+
+ <div class="scroll">
+  <div class="section">
+   <h2>01 | EA population profile</h2>
+   <div class="kpis">
+    <div class="kpi"><span>Population</span><strong id="population">—</strong></div>
+    <div class="kpi"><span>Households</span><strong id="households">—</strong></div>
+    <div class="kpi"><span>Enumeration areas</span><strong id="eaCount">—</strong></div>
+    <div class="kpi"><span>Area km²</span><strong id="areaKm">—</strong></div>
+   </div>
   </div>
 
-  <div class="panel-scroll">
-    <div class="section">
-      <h2>01 | Selected area profile</h2>
-      <div class="kpis">
-        <div class="kpi">
-          <div class="name">Population</div>
-          <div class="value" id="popKpi">—</div>
-          <div class="detail">EA-based total</div>
-        </div>
-        <div class="kpi">
-          <div class="name">Households</div>
-          <div class="value" id="hhKpi">—</div>
-          <div class="detail">EA-based total</div>
-        </div>
-        <div class="kpi">
-          <div class="name">Enumeration areas</div>
-          <div class="value" id="eaKpi">—</div>
-          <div class="detail">Selected EA polygons</div>
-        </div>
-        <div class="kpi">
-          <div class="name">Land area</div>
-          <div class="value" id="areaKpi">—</div>
-          <div class="detail">Square kilometres</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="section">
-      <h2>02 | OSM feature extraction</h2>
-      <div class="kpis">
-        <div class="kpi">
-          <div class="name">Road segments</div>
-          <div class="value" id="roadsKpi">0</div>
-          <div class="detail">Clipped segments</div>
-        </div>
-        <div class="kpi">
-          <div class="name">Road length</div>
-          <div class="value" id="roadLengthKpi">0 km</div>
-          <div class="detail">Within selected boundary</div>
-        </div>
-        <div class="kpi">
-          <div class="name">Buildings</div>
-          <div class="value" id="buildingsKpi">0</div>
-          <div class="detail">Clipped polygons</div>
-        </div>
-        <div class="kpi">
-          <div class="name">Amenities</div>
-          <div class="value" id="amenitiesKpi">0</div>
-          <div class="detail">Points inside boundary</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="section">
-      <h2>03 | Extracted features</h2>
-      <div class="chart-box"><canvas id="featureChart"></canvas></div>
-    </div>
-
-    <div class="section">
-      <h2>04 | Road classification</h2>
-      <div class="chart-box"><canvas id="roadChart"></canvas></div>
-    </div>
-
-    <div class="section">
-      <h2>05 | Interpretation and limitations</h2>
-      <div class="sub" id="interpretation">
-        Select an administrative area and run the analysis. Results will represent only features retained or clipped to the selected polygon boundary.
-      </div>
-      <div class="small-note">
-        Population and household figures are taken from the EA dataset. OSM feature counts represent mapped records returned by the service, not a complete official inventory. Road length is calculated from clipped line geometry.
-      </div>
-    </div>
-
-    <div class="footer">
-      Spatial filtering: selected EA polygon geometry<br>
-      OSM data © OpenStreetMap contributors
-    </div>
+  <div class="section">
+   <h2>02 | Extracted spatial features</h2>
+   <div class="kpis">
+    <div class="kpi"><span>Road segments</span><strong id="roadCount">0</strong></div>
+    <div class="kpi"><span>Road length</span><strong id="roadKm">0 km</strong></div>
+    <div class="kpi"><span>Buildings</span><strong id="buildingCount">0</strong></div>
+    <div class="kpi"><span>Amenities</span><strong id="amenityCount">0</strong></div>
+   </div>
+   <div class="chart"><canvas id="featureChart"></canvas></div>
   </div>
+
+  <div class="section">
+   <h2>03 | Road classification</h2>
+   <div class="chart"><canvas id="roadChart"></canvas></div>
+  </div>
+
+  <div class="section">
+   <h2>04 | Road class summary</h2>
+   <table>
+    <thead><tr><th>Road class</th><th>Segments</th><th>Length km</th></tr></thead>
+    <tbody id="roadTable"><tr><td colspan="3">No road data.</td></tr></tbody>
+   </table>
+  </div>
+
+  <div class="section">
+   <h2>05 | Data interpretation</h2>
+   <div class="sub" id="interpretation">Run an analysis to generate the selected-area summary.</div>
+   <div class="note">OSM results represent mapped features returned by the service, not a complete official infrastructure inventory. Population and household values are derived from the EA attributes in the source GeoJSON.</div>
+  </div>
+
+  <div class="footer">OSM data © OpenStreetMap contributors</div>
+ </div>
 </aside>
 
 </div>
 
 <script>
-/* =========================================================
-   1. DATA SOURCES AND APPLICATION STATE
-========================================================= */
+/* ======================================================
+   CONFIGURATION
+====================================================== */
 
 const EA_URL =
 "https://raw.githubusercontent.com/silkysingz94-oss/-GAMBIA-SPATIAL-INTELLIGENCE/main/Census_EAs_Geo.json";
 
-const OVERPASS_ENDPOINTS = [
-  "https://overpass-api.de/api/interpreter",
-  "https://overpass.kumi.systems/api/interpreter"
+const OVERPASS=[
+ "https://overpass-api.de/api/interpreter",
+ "https://overpass.kumi.systems/api/interpreter"
 ];
 
-let eaData = null;
-let selectedEAs = [];
-let selectedBoundary = null;
-let extracted = {
-  roads: [],
-  buildings: [],
-  amenities: [],
-  waterways: [],
-  uploaded: []
+let eaData=null;
+let selectedEAs=[];
+let boundary=null;
+let controller=null;
+
+let data={
+ roads:[],
+ buildings:[],
+ amenities:[],
+ waterways:[],
+ uploaded:[]
 };
 
-let featureChart = null;
-let roadChart = null;
-let currentRequest = null;
+let rawCounts={roads:0,buildings:0,amenities:0,waterways:0};
+let rawRoadLength=0;
 
-const $ = id => document.getElementById(id);
+let featureChart=null;
+let roadChart=null;
 
-const fmt = n => Number(n || 0).toLocaleString("en-US", {
-  maximumFractionDigits: 2
-});
+const $=id=>document.getElementById(id);
+const number=n=>Number(n||0).toLocaleString("en-US",{maximumFractionDigits:2});
 
-const clean = v => String(v ?? "").trim();
-
-function setStatus(id, message, type="") {
-  const el = $(id);
-  el.className = "status " + type;
-  el.textContent = message;
+function status(id,message,type=""){
+ $(id).className="status "+type;
+ $(id).textContent=message;
 }
-
-function setLoading(id, message) {
-  const el = $(id);
-  el.className = "status";
-  el.innerHTML = '<span class="loading"></span>' + message;
+function loading(id,message){
+ $(id).className="status";
+ $(id).textContent="Loading: "+message;
 }
+function fc(features=[]){return {type:"FeatureCollection",features};}
 
-function featureCollection(features=[]) {
-  return {
-    type:"FeatureCollection",
-    features
-  };
-}
+/* ======================================================
+   MAP
+====================================================== */
 
-/* =========================================================
-   2. LEAFLET MAP AND BASEMAPS
-========================================================= */
+const map=L.map("map",{preferCanvas:true}).setView([13.45,-15.45],8);
 
-const map = L.map("map", {
-  zoomControl:true,
-  preferCanvas:true
-}).setView([13.45,-15.45],8);
-
-let baseLayer = null;
-
-const basemaps = {
-  osm: L.tileLayer(
-    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-    {maxZoom:20, attribution:"© OpenStreetMap"}
-  ),
-  satellite: L.tileLayer(
-    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-    {maxZoom:19, attribution:"Esri"}
-  ),
-  hybrid: L.layerGroup([
-    L.tileLayer(
-      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-      {maxZoom:19}
-    ),
-    L.tileLayer(
-      "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
-      {maxZoom:19}
-    )
-  ]),
-  terrain: L.tileLayer(
-    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Terrain_Base/MapServer/tile/{z}/{y}/{x}",
-    {maxZoom:13, attribution:"Esri"}
-  ),
-  light: L.tileLayer(
-    "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
-    {maxZoom:20, attribution:"© CARTO"}
-  ),
-  dark: L.tileLayer(
-    "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
-    {maxZoom:20, attribution:"© CARTO"}
-  )
+const base={
+ osm:L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:20,attribution:"© OpenStreetMap"}),
+ satellite:L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Esri"}),
+ hybrid:L.layerGroup([
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19}),
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:19})
+ ]),
+ terrain:L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Terrain_Base/MapServer/tile/{z}/{y}/{x}",{maxZoom:13}),
+ light:L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",{maxZoom:20}),
+ dark:L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",{maxZoom:20})
 };
 
-function setBasemap(name) {
-  if (baseLayer) map.removeLayer(baseLayer);
-  baseLayer = basemaps[name] || basemaps.osm;
-  baseLayer.addTo(map);
-}
+let currentBase=base.osm.addTo(map);
 
-setBasemap("osm");
-
-$("basemapSelect").addEventListener("change", e => {
-  setBasemap(e.target.value);
+$("basemap").addEventListener("change",()=>{
+ map.removeLayer(currentBase);
+ currentBase=base[$("basemap").value]||base.osm;
+ currentBase.addTo(map);
 });
 
-const boundaryLayer = L.geoJSON(null, {
-  style:{
-    color:"#CE1126",
-    weight:3,
-    fillColor:"#CE1126",
-    fillOpacity:.06
-  }
+const boundaryLayer=L.geoJSON(null,{
+ style:{color:"#CE1126",weight:3,fillColor:"#CE1126",fillOpacity:.06}
 }).addTo(map);
 
-const roadsLayer = L.geoJSON(null, {
-  style:f => ({
-    color:roadColour(f.properties?.highway),
-    weight:roadWeight(f.properties?.highway),
-    opacity:.9
-  })
+const roadLayer=L.geoJSON(null,{
+ style:f=>({
+  color:roadColor(f.properties?.highway),
+  weight:roadWeight(f.properties?.highway),
+  opacity:1
+ })
 });
 
-const buildingsLayer = L.geoJSON(null, {
-  style:{
-    color:"#d97706",
-    weight:.5,
-    fillColor:"#f59e0b",
-    fillOpacity:.55
-  }
+const buildingLayer=L.geoJSON(null,{
+ style:{color:"#d97706",weight:.5,fillColor:"#f59e0b",fillOpacity:.55}
 });
 
-const amenitiesLayer = L.geoJSON(null, {
-  pointToLayer:(f,latlng) => L.circleMarker(latlng,{
-    radius:5,
-    color:"#166534",
-    weight:1,
-    fillColor:"#22c55e",
-    fillOpacity:.9
-  }),
-  onEachFeature:(f,l) => {
-    const p=f.properties || {};
-    l.bindPopup(
-      "<b>"+escapeHtml(p.name || p.amenity || p.shop || p.tourism || "OSM feature")+"</b><br>"+
-      escapeHtml(p.amenity || p.shop || p.tourism || "")
-    );
-  }
-});
-
-const waterLayer = L.geoJSON(null, {
-  style:{
-    color:"#06b6d4",
-    weight:2.5,
-    opacity:.9
-  }
-});
-
-const uploadedLayer = L.geoJSON(null, {
-  style:{
-    color:"#7c3aed",
-    weight:2,
-    fillColor:"#a78bfa",
-    fillOpacity:.35
-  },
-  pointToLayer:(f,ll)=>L.circleMarker(ll,{
-    radius:6,
-    color:"#6d28d9",
-    fillColor:"#a78bfa",
-    fillOpacity:.9
-  })
-});
-
-function escapeHtml(s) {
-  return String(s ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
-}
-
-function roadColour(type) {
-  const t=String(type||"");
-  if(["motorway","trunk","primary"].includes(t)) return "#1d4ed8";
-  if(["secondary","tertiary"].includes(t)) return "#2563eb";
-  if(["residential","unclassified","living_street"].includes(t)) return "#60a5fa";
-  return "#93c5fd";
-}
-
-function roadWeight(type) {
-  if(["motorway","trunk","primary"].includes(type)) return 3.5;
-  if(["secondary","tertiary"].includes(type)) return 2.8;
-  return 1.7;
-}
-
-function refreshMapLayers() {
-  [
-    roadsLayer, buildingsLayer, amenitiesLayer,
-    waterLayer, uploadedLayer
-  ].forEach(layer => {
-    if(map.hasLayer(layer)) map.removeLayer(layer);
-  });
-
-  if($("showRoads").checked) roadsLayer.addTo(map);
-  if($("showBuildings").checked) buildingsLayer.addTo(map);
-  if($("showPoints").checked) amenitiesLayer.addTo(map);
-  if($("showWater").checked) waterLayer.addTo(map);
-  if($("showUploaded").checked) uploadedLayer.addTo(map);
-}
-
-["showRoads","showBuildings","showPoints","showWater","showUploaded"]
-.forEach(id => $(id).addEventListener("change",refreshMapLayers));
-
-/* =========================================================
-   3. LOAD NATIONAL EA DATASET
-========================================================= */
-
-async function loadEAData() {
-  if(eaData) return eaData;
-
-  setLoading("dataStatus","Loading Census_EAs_Geo.json from GitHub. The file is large; the first load may take a little time.");
-
-  try {
-    const response = await fetch(EA_URL,{cache:"force-cache"});
-    if(!response.ok) throw new Error("HTTP "+response.status);
-
-    const json = await response.json();
-
-    if(json.type!=="FeatureCollection" || !Array.isArray(json.features)) {
-      throw new Error("The source is not a valid GeoJSON FeatureCollection.");
-    }
-
-    eaData=json;
-    populateLGA();
-
-    setStatus(
-      "dataStatus",
-      "Loaded successfully: "+fmt(eaData.features.length)+" EA features.",
-      "good"
-    );
-
-    return eaData;
-  } catch(err) {
-    console.error(err);
-    setStatus(
-      "dataStatus",
-      "Unable to load the GitHub dataset: "+err.message+
-      ". Check your internet connection or upload Census_EAs_Geo.json locally.",
-      "error"
-    );
-    throw err;
-  }
-}
-
-$("loadDataBtn").addEventListener("click",loadEAData);
-
-/* =========================================================
-   4. ADMINISTRATIVE CASCADING SELECTORS
-========================================================= */
-
-function uniqueSorted(values) {
-  return [...new Set(values.map(clean).filter(Boolean))]
-    .sort((a,b)=>a.localeCompare(b));
-}
-
-function populateSelect(select, values, firstLabel) {
-  select.innerHTML="";
-  const first=document.createElement("option");
-  first.value="";
-  first.textContent=firstLabel;
-  select.appendChild(first);
-
-  values.forEach(value=>{
-    const opt=document.createElement("option");
-    opt.value=value;
-    opt.textContent=value;
-    select.appendChild(opt);
-  });
-
-  select.disabled=false;
-}
-
-function populateLGA() {
-  const lgas=uniqueSorted(
-    eaData.features.map(f=>f.properties?.lganame)
+const amenityLayer=L.geoJSON(null,{
+ pointToLayer:(f,ll)=>L.circleMarker(ll,{
+  radius:5,color:"#166534",fillColor:"#22c55e",weight:1,fillOpacity:.9
+ }),
+ onEachFeature:(f,l)=>{
+  const p=f.properties||{};
+  l.bindPopup(
+   "<b>"+esc(p.name||p.amenity||p.shop||"OSM feature")+"</b><br>"+
+   esc(p.amenity||p.shop||p.tourism||"")
   );
+ }
+});
 
-  populateSelect($("lgaSelect"),lgas,"Select LGA");
-  $("districtSelect").disabled=true;
-  $("wardSelect").disabled=true;
-  $("eaSelect").disabled=true;
+const waterLayer=L.geoJSON(null,{
+ style:{color:"#06b6d4",weight:2.5}
+});
+
+const uploadLayer=L.geoJSON(null,{
+ style:{color:"#7c3aed",weight:2,fillColor:"#a78bfa",fillOpacity:.35},
+ pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:6,color:"#6d28d9",fillColor:"#a78bfa",fillOpacity:.9})
+});
+
+function esc(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function roadColor(t){
+ if(["motorway","trunk","primary"].includes(t))return "#1d4ed8";
+ if(["secondary","tertiary"].includes(t))return "#2563eb";
+ return "#60a5fa";
+}
+function roadWeight(t){
+ if(["motorway","trunk","primary"].includes(t))return 3.5;
+ if(["secondary","tertiary"].includes(t))return 2.6;
+ return 1.8;
+}
+
+function refreshLayers(){
+ const items=[
+  [roadLayer,"showRoads"],
+  [buildingLayer,"showBuildings"],
+  [amenityLayer,"showAmenities"],
+  [waterLayer,"showWater"],
+  [uploadLayer,"showUploaded"]
+ ];
+ items.forEach(([layer,id])=>{
+  if($(id).checked){if(!map.hasLayer(layer))layer.addTo(map);}
+  else if(map.hasLayer(layer))map.removeLayer(layer);
+ });
+}
+["showRoads","showBuildings","showAmenities","showWater","showUploaded"]
+.forEach(id=>$(id).addEventListener("change",refreshLayers));
+
+function updateMap(){
+ roadLayer.clearLayers();
+ buildingLayer.clearLayers();
+ amenityLayer.clearLayers();
+ waterLayer.clearLayers();
+ uploadLayer.clearLayers();
+
+ roadLayer.addData(fc(data.roads));
+ buildingLayer.addData(fc(data.buildings));
+ amenityLayer.addData(fc(data.amenities));
+ waterLayer.addData(fc(data.waterways));
+ uploadLayer.addData(fc(data.uploaded));
+
+ refreshLayers();
+}
+
+/* ======================================================
+   LOAD EA GEOJSON
+====================================================== */
+
+async function loadEA(){
+ if(eaData)return;
+ loading("dataStatus","Downloading the national EA GeoJSON.");
+
+ try{
+  const response=await fetch(EA_URL,{cache:"force-cache"});
+  if(!response.ok)throw new Error("GitHub HTTP "+response.status);
+  const json=await response.json();
+
+  if(json.type!=="FeatureCollection"||!Array.isArray(json.features)){
+   throw new Error("Invalid GeoJSON FeatureCollection.");
+  }
+
+  eaData=json;
+  populateLGA();
+  status("dataStatus","Successfully loaded "+number(eaData.features.length)+" EA features.","good");
+ }catch(e){
+  console.error(e);
+  status("dataStatus","Could not load EA dataset: "+e.message+". Check internet or GitHub access.","error");
+ }
+}
+$("loadBtn").addEventListener("click",loadEA);
+
+/* ======================================================
+   CASCADING ADMIN SELECTORS
+====================================================== */
+
+function unique(arr){
+ return [...new Set(arr.map(x=>String(x??"").trim()).filter(Boolean))]
+ .sort((a,b)=>a.localeCompare(b));
+}
+
+function fillSelect(el,values,label){
+ el.innerHTML="";
+ const first=document.createElement("option");
+ first.value="";
+ first.textContent=label;
+ el.appendChild(first);
+ values.forEach(v=>{
+  const o=document.createElement("option");
+  o.value=v;o.textContent=v;el.appendChild(o);
+ });
+ el.disabled=false;
+}
+
+function populateLGA(){
+ fillSelect($("lga"),unique(eaData.features.map(f=>f.properties?.lganame)),"Select LGA");
+ $("district").disabled=true;
+ $("ward").disabled=true;
+ $("ea").disabled=true;
+}
+
+function byLGA(){
+ const v=$("lga").value;
+ return eaData.features.filter(f=>!v||String(f.properties?.lganame||"").trim()===v);
+}
+function byDistrict(){
+ const v=$("district").value;
+ return byLGA().filter(f=>!v||String(f.properties?.distname||"").trim()===v);
+}
+function byWard(){
+ const v=$("ward").value;
+ return byDistrict().filter(f=>!v||String(f.properties?.wardname||"").trim()===v);
+}
+function selectedFeatures(){
+ let features=byWard();
+ const code=$("ea").value;
+ if(code)features=features.filter(f=>String(f.properties?.EA_code||"").trim()===code);
+ return features;
+}
+
+$("lga").addEventListener("change",()=>{
+ fillSelect($("district"),unique(byLGA().map(f=>f.properties?.distname)),"All districts");
+ fillSelect($("ward"),[],"All wards");
+ fillSelect($("ea"),[],"All EAs");
+ updateSelection();
+});
+
+$("district").addEventListener("change",()=>{
+ fillSelect($("ward"),unique(byDistrict().map(f=>f.properties?.wardname)),"All wards");
+ fillSelect($("ea"),[],"All EAs");
+ updateSelection();
+});
+
+$("ward").addEventListener("change",()=>{
+ const features=byWard();
+ $("ea").innerHTML="";
+ const first=document.createElement("option");
+ first.value="";first.textContent="All EAs in ward";$("ea").appendChild(first);
+
+ features.forEach(f=>{
+  const p=f.properties||{};
+  const code=String(p.EA_code??"").trim();
+  if(!code)return;
+  const o=document.createElement("option");
+  o.value=code;
+  o.textContent=code+" | "+(p.eaname||"Unnamed EA");
+  $("ea").appendChild(o);
+ });
+ $("ea").disabled=false;
+ updateSelection();
+});
+
+$("ea").addEventListener("change",updateSelection);
+
+/* ======================================================
+   BOUNDARY AND PROFILE
+====================================================== */
+
+function makeBoundary(features){
+ const polygons=[];
+ features.forEach(f=>{
+  if(!f.geometry)return;
+  if(f.geometry.type==="Polygon")polygons.push(f.geometry.coordinates);
+  if(f.geometry.type==="MultiPolygon")f.geometry.coordinates.forEach(p=>polygons.push(p));
+ });
+ if(!polygons.length)return null;
+ return turf.multiPolygon(polygons);
+}
+
+function sumField(features,fields){
+ let total=0,found=false;
+ features.forEach(f=>{
+  const p=f.properties||{};
+  for(const key of fields){
+   const n=Number(p[key]);
+   if(p[key]!==null&&p[key]!==undefined&&p[key]!==""&&Number.isFinite(n)){
+    total+=n;found=true;break;
+   }
+  }
+ });
+ return found?total:null;
+}
+
+function updateSelection(){
+ if(!eaData)return;
+
+ if(controller){controller.abort();controller=null;}
+
+ clearResults(false);
+
+ selectedEAs=selectedFeatures();
+ boundary=makeBoundary(selectedEAs);
+ boundaryLayer.clearLayers();
+
+ if(!boundary){
   $("runBtn").disabled=true;
+  status("selectionStatus","Select an LGA.","warn");
+  return;
+ }
+
+ boundaryLayer.addData(boundary);
+
+ const p=selectedEAs[0]?.properties||{};
+ const name=$("ea").value?(p.eaname||$("ea").value):
+  $("ward").value||$("district").value||$("lga").value;
+
+ const level=$("ea").value?"EA":$("ward").value?"Ward":$("district").value?"District":"LGA";
+
+ $("mapTitle").textContent=level+" | "+name;
+ $("areaSubtitle").textContent=level+": "+name;
+
+ const pop=sumField(selectedEAs,["enum_pop","map_pop","ls_pop"]);
+ const hh=sumField(selectedEAs,["enum_hhs","map_hhs","ls_hhs"]);
+ const area=sumField(selectedEAs,["Area_sqkm"]);
+
+ $("population").textContent=pop===null?"—":number(pop);
+ $("households").textContent=hh===null?"—":number(hh);
+ $("eaCount").textContent=number(selectedEAs.length);
+ $("areaKm").textContent=area===null?"—":number(area);
+
+ $("runBtn").disabled=false;
+
+ status("selectionStatus",level+" "+name+" | "+number(selectedEAs.length)+" EA polygons selected.","good");
+
+ if(boundaryLayer.getBounds().isValid()){
+  map.fitBounds(boundaryLayer.getBounds(),{padding:[20,20],maxZoom:15});
+ }
+ updateInterpretation();
 }
 
-function filteredByLGA() {
-  const lga=$("lgaSelect").value;
-  return eaData.features.filter(f=>
-    !lga || clean(f.properties?.lganame)===lga
-  );
+/* ======================================================
+   EXACT POINT FILTER AND PRACTICAL LINE CLIPPING
+
+   Lines are divided into short intervals. Each interval
+   is tested against the selected polygon. Only internal
+   intervals are retained. This avoids the previous
+   lineSplit failure on complex MultiPolygon boundaries.
+====================================================== */
+
+function pointInside(point,poly){
+ try{return turf.booleanPointInPolygon(point,poly);}
+ catch(e){return false;}
 }
 
-function filteredByDistrict() {
-  const district=$("districtSelect").value;
-  return filteredByLGA().filter(f=>
-    !district || clean(f.properties?.distname)===district
-  );
-}
+function clipLine(feature,poly){
+ const coords=feature.geometry.coordinates;
+ const output=[];
 
-function filteredByWard() {
-  const ward=$("wardSelect").value;
-  return filteredByDistrict().filter(f=>
-    !ward || clean(f.properties?.wardname)===ward
-  );
-}
+ function processLine(line){
+  if(!line||line.length<2)return;
 
-$("lgaSelect").addEventListener("change",()=>{
-  const features=filteredByLGA();
+  let current=[];
 
-  populateSelect(
-    $("districtSelect"),
-    uniqueSorted(features.map(f=>f.properties?.distname)),
-    "All districts"
-  );
+  for(let i=0;i<line.length-1;i++){
+   const a=line[i],b=line[i+1];
+   const seg=turf.lineString([a,b]);
+   const km=turf.length(seg,{units:"kilometers"});
 
-  populateSelect($("wardSelect"),[],"All wards");
-  populateSelect($("eaSelect"),[],"All EAs");
+   // Divide each original segment into intervals no longer
+   // than approximately 30 metres.
+   const steps=Math.max(1,Math.ceil(km/0.03));
 
-  updateSelection();
-});
+   for(let j=0;j<steps;j++){
+    const t1=j/steps,t2=(j+1)/steps,tm=(t1+t2)/2;
 
-$("districtSelect").addEventListener("change",()=>{
-  const features=filteredByDistrict();
+    const c1=[
+     a[0]+(b[0]-a[0])*t1,
+     a[1]+(b[1]-a[1])*t1
+    ];
+    const c2=[
+     a[0]+(b[0]-a[0])*t2,
+     a[1]+(b[1]-a[1])*t2
+    ];
+    const cm=[
+     a[0]+(b[0]-a[0])*tm,
+     a[1]+(b[1]-a[1])*tm
+    ];
 
-  populateSelect(
-    $("wardSelect"),
-    uniqueSorted(features.map(f=>f.properties?.wardname)),
-    "All wards"
-  );
-
-  populateSelect($("eaSelect"),[],"All EAs");
-  updateSelection();
-});
-
-$("wardSelect").addEventListener("change",()=>{
-  const features=filteredByWard();
-
-  const options=features.map(f=>{
-    const p=f.properties||{};
-    const code=clean(p.EA_code);
-    const name=clean(p.eaname);
-    return {
-      value:code,
-      label:(code ? code+" | " : "")+(name || "Unnamed EA")
-    };
-  }).filter(x=>x.value);
-
-  $("eaSelect").innerHTML="";
-  const all=document.createElement("option");
-  all.value="";
-  all.textContent="All EAs in selected ward";
-  $("eaSelect").appendChild(all);
-
-  options.sort((a,b)=>a.label.localeCompare(b.label)).forEach(item=>{
-    const opt=document.createElement("option");
-    opt.value=item.value;
-    opt.textContent=item.label;
-    $("eaSelect").appendChild(opt);
-  });
-
-  $("eaSelect").disabled=false;
-  updateSelection();
-});
-
-$("eaSelect").addEventListener("change",updateSelection);
-
-/* =========================================================
-   5. BUILD SELECTED BOUNDARY FROM EA GEOMETRIES
-========================================================= */
-
-function getSelectedFeatures() {
-  if(!eaData || !$("lgaSelect").value) return [];
-
-  let features=filteredByWard();
-
-  const eaCode=$("eaSelect").value;
-  if(eaCode) {
-    features=features.filter(f=>
-      clean(f.properties?.EA_code)===eaCode
-    );
-  }
-
-  return features;
-}
-
-function makeMultiPolygon(features) {
-  const polygons=[];
-
-  features.forEach(f=>{
-    const g=f.geometry;
-    if(!g) return;
-
-    if(g.type==="Polygon") {
-      polygons.push(g.coordinates);
-    } else if(g.type==="MultiPolygon") {
-      g.coordinates.forEach(poly=>polygons.push(poly));
+    if(pointInside(turf.point(cm),poly)){
+     if(!current.length)current.push(c1);
+     current.push(c2);
+    }else{
+     if(current.length>=2){
+      output.push(turf.lineString(current,{...(feature.properties||{})}));
+     }
+     current=[];
     }
+   }
+  }
+
+  if(current.length>=2){
+   output.push(turf.lineString(current,{...(feature.properties||{})}));
+  }
+ }
+
+ if(feature.geometry.type==="LineString")processLine(coords);
+ if(feature.geometry.type==="MultiLineString")coords.forEach(processLine);
+
+ return output;
+}
+
+function clipPolygon(feature,poly){
+ try{
+  return turf.intersect(turf.featureCollection([feature,poly]));
+ }catch(e){
+  // Fallback: retain a polygon only when its representative
+  // point is inside the selected boundary.
+  try{
+   const centre=turf.centroid(feature);
+   return pointInside(centre,poly)?feature:null;
+  }catch(err){return null;}
+ }
+}
+
+function clipFeature(feature,poly){
+ if(!feature?.geometry)return [];
+
+ const type=feature.geometry.type;
+
+ if(type==="Point"){
+  return pointInside(feature,poly)?[feature]:[];
+ }
+
+ if(type==="MultiPoint"){
+  return feature.geometry.coordinates
+   .map(c=>turf.point(c,feature.properties||{}))
+   .filter(p=>pointInside(p,poly));
+ }
+
+ if(type==="LineString"||type==="MultiLineString"){
+  return clipLine(feature,poly);
+ }
+
+ if(type==="Polygon"||type==="MultiPolygon"){
+  const result=clipPolygon(feature,poly);
+  if(result)result.properties={...(feature.properties||{})};
+  return result?[result]:[];
+ }
+
+ return [];
+}
+
+/* ======================================================
+   OVERPASS EXTRACTION
+====================================================== */
+
+function getBBox(){
+ return turf.bbox(boundary);
+}
+
+function makeTiles(bbox){
+ const [w,s,e,n]=bbox;
+ const width=e-w,height=n-s;
+
+ // Smaller requests reduce the chance of Overpass timeout.
+ const nx=width>0.12?2:1;
+ const ny=height>0.12?2:1;
+ const tiles=[];
+
+ for(let x=0;x<nx;x++){
+  for(let y=0;y<ny;y++){
+   const west=w+width*x/nx;
+   const east=w+width*(x+1)/nx;
+   const south=s+height*y/ny;
+   const north=s+height*(y+1)/ny;
+   tiles.push([west,south,east,north]);
+  }
+ }
+ return tiles;
+}
+
+function overpassQuery(bbox,types){
+ const [w,s,e,n]=bbox;
+ const box=`(${s},${w},${n},${e})`;
+ const q=[];
+
+ if(types.includes("roads"))q.push(`way["highway"]${box};`);
+ if(types.includes("buildings"))q.push(`way["building"]${box};`);
+ if(types.includes("waterways"))q.push(`way["waterway"]${box};`);
+ if(types.includes("amenities")){
+  q.push(`node["amenity"]${box};`);
+  q.push(`node["shop"]${box};`);
+  q.push(`node["tourism"]${box};`);
+ }
+ return `[out:json][timeout:45];(${q.join("")});out body geom;`;
+}
+
+async function fetchOne(query,signal){
+ let last=null;
+ for(const endpoint of OVERPASS){
+  try{
+   const response=await fetch(endpoint,{
+    method:"POST",
+    headers:{"Content-Type":"application/x-www-form-urlencoded"},
+    body:"data="+encodeURIComponent(query),
+    signal
+   });
+   if(!response.ok)throw new Error("HTTP "+response.status+" from "+endpoint);
+   const json=await response.json();
+   if(!Array.isArray(json.elements))throw new Error("Invalid Overpass response");
+   return json.elements;
+  }catch(e){
+   if(e.name==="AbortError")throw e;
+   last=e;
+   console.warn("Overpass endpoint error",endpoint,e);
+  }
+ }
+ throw last||new Error("All Overpass endpoints failed.");
+}
+
+async function fetchAllTiles(types,signal){
+ const tiles=makeTiles(getBBox());
+ const unique=new Map();
+
+ for(let i=0;i<tiles.length;i++){
+  if(signal.aborted)throw new DOMException("Cancelled","AbortError");
+
+  loading("runStatus","Fetching OSM data, request "+(i+1)+" of "+tiles.length+".");
+  const elements=await fetchOne(overpassQuery(tiles[i],types),signal);
+
+  elements.forEach(el=>{
+   unique.set(el.type+"/"+el.id,el);
   });
+ }
 
-  if(!polygons.length) return null;
-
-  return turf.multiPolygon(polygons,{
-    boundary_source:"Census_EAs_Geo.json"
-  });
+ return [...unique.values()];
 }
 
-function updateSelection() {
-  if(!eaData) return;
+/* ======================================================
+   OSM ELEMENT CONVERSION
+====================================================== */
 
-  // Cancel previous request if selection changes.
-  if(currentRequest) {
-    currentRequest.abort();
-    currentRequest=null;
-  }
+function osmToFeature(el){
+ const tags=el.tags||{};
+ const properties={
+  ...tags,
+  osm_id:el.id,
+  osm_type:el.type,
+  source:"OpenStreetMap"
+ };
 
-  clearExtracted(false);
+ if(el.type==="node"&&Number.isFinite(el.lon)&&Number.isFinite(el.lat)){
+  return turf.point([el.lon,el.lat],properties);
+ }
 
-  selectedEAs=getSelectedFeatures();
-  selectedBoundary=makeMultiPolygon(selectedEAs);
+ if(el.type!=="way"||!Array.isArray(el.geometry))return null;
 
-  boundaryLayer.clearLayers();
+ const coords=el.geometry.map(p=>[p.lon,p.lat]);
+ if(coords.length<2)return null;
 
-  if(!selectedBoundary) {
-    $("runBtn").disabled=true;
-    setStatus("selectionStatus","Select an LGA to define the study boundary.","warn");
-    $("mapTitle").textContent="THE GAMBIA | SELECT AN AREA";
-    resetProfile();
-    return;
-  }
+ const first=coords[0],last=coords[coords.length-1];
+ const closed=first[0]===last[0]&&first[1]===last[1];
 
-  boundaryLayer.addData(selectedBoundary);
+ if(tags.building&&closed&&coords.length>=4){
+  try{return turf.polygon([coords],properties);}catch(e){return null;}
+ }
 
-  const props=selectedEAs.map(f=>f.properties||{});
-  const lga=$("lgaSelect").value;
-  const district=$("districtSelect").value;
-  const ward=$("wardSelect").value;
-  const ea=$("eaSelect").value;
-
-  const level=ea ? "EA" : ward ? "Ward" : district ? "District" : "LGA";
-  const name=ea ? (props[0]?.eaname || ea) : ward || district || lga;
-
-  $("mapTitle").textContent=level.toUpperCase()+" | "+name;
-  $("analyticsSubtitle").textContent=level+" selection: "+name;
-
-  const pop=sumAttribute(selectedEAs,["enum_pop","map_pop","ls_pop"]);
-  const hh=sumAttribute(selectedEAs,["enum_hhs","map_hhs","ls_hhs"]);
-  const area=sumAttribute(selectedEAs,["Area_sqkm"]);
-
-  $("popKpi").textContent=pop===null?"—":fmt(pop);
-  $("hhKpi").textContent=hh===null?"—":fmt(hh);
-  $("eaKpi").textContent=fmt(selectedEAs.length);
-  $("areaKpi").textContent=area===null?"—":fmt(area);
-
-  $("runBtn").disabled=false;
-
-  setStatus(
-    "selectionStatus",
-    level+": "+name+" | "+fmt(selectedEAs.length)+" EA polygons selected. All subsequent spatial results will be clipped to this boundary.",
-    "good"
-  );
-
-  const bounds=boundaryLayer.getBounds();
-  if(bounds.isValid()) map.fitBounds(bounds,{padding:[20,20],maxZoom:15});
-
-  updateInterpretation();
+ return turf.lineString(coords,properties);
 }
 
-function sumAttribute(features,fields) {
-  let total=0;
-  let found=false;
-
-  features.forEach(f=>{
-    const p=f.properties||{};
-    let value=null;
-
-    for(const field of fields) {
-      if(p[field]!==null && p[field]!==undefined && p[field]!=="") {
-        const n=Number(p[field]);
-        if(Number.isFinite(n)) {
-          value=n;
-          break;
-        }
-      }
-    }
-
-    if(value!==null) {
-      total+=value;
-      found=true;
-    }
-  });
-
-  return found?total:null;
-}
-
-function resetProfile() {
-  ["popKpi","hhKpi","eaKpi","areaKpi"].forEach(id=>$(id).textContent="—");
-}
-
-/* =========================================================
-   6. EXACT GEOMETRY CLIPPING FUNCTIONS
-========================================================= */
-
-function insideBoundary(pointFeature,boundary) {
-  try {
-    return turf.booleanPointInPolygon(pointFeature,boundary);
-  } catch(e) {
-    return false;
-  }
-}
-
-function clipPoint(feature,boundary) {
-  return insideBoundary(feature,boundary) ? feature : null;
-}
-
-function clipPolygon(feature,boundary) {
-  try {
-    const result=turf.intersect(
-      turf.featureCollection([feature,boundary])
-    );
-
-    if(!result) return null;
-
-    result.properties={
-      ...(feature.properties||{})
-    };
-
-    return result;
-  } catch(err) {
-    console.warn("Polygon clipping error:",err);
-    return null;
-  }
-}
-
-function clipSingleLine(lineFeature,boundary) {
-  try {
-    const boundaryLine=turf.polygonToLine(boundary);
-    const pieces=turf.lineSplit(lineFeature,boundaryLine);
-    const kept=[];
-
-    pieces.features.forEach(piece=>{
-      if(!piece.geometry || piece.geometry.coordinates.length<2) return;
-
-      const midpoint=turf.along(
-        piece,
-        turf.length(piece,{units:"kilometers"})/2,
-        {units:"kilometers"}
-      );
-
-      if(insideBoundary(midpoint,boundary)) {
-        piece.properties={...(lineFeature.properties||{})};
-        kept.push(piece);
-      }
-    });
-
-    return kept;
-  } catch(err) {
-    console.warn("Line clipping error:",err);
-    return [];
-  }
-}
-
-function clipLineGeometry(feature,boundary) {
-  const geom=feature.geometry;
-  if(!geom) return [];
-
-  const lines=[];
-
-  if(geom.type==="LineString") {
-    lines.push(turf.lineString(geom.coordinates,feature.properties||{}));
-  } else if(geom.type==="MultiLineString") {
-    geom.coordinates.forEach(coords=>{
-      lines.push(turf.lineString(coords,feature.properties||{}));
-    });
-  } else {
-    return [];
-  }
-
-  return lines.flatMap(line=>clipSingleLine(line,boundary));
-}
-
-function clipFeature(feature,boundary) {
-  if(!feature || !feature.geometry) return [];
-
-  const type=feature.geometry.type;
-
-  if(type==="Point") {
-    const result=clipPoint(feature,boundary);
-    return result?[result]:[];
-  }
-
-  if(type==="MultiPoint") {
-    return feature.geometry.coordinates
-      .map(coords=>turf.point(coords,feature.properties||{}))
-      .filter(p=>insideBoundary(p,boundary));
-  }
-
-  if(type==="LineString" || type==="MultiLineString") {
-    return clipLineGeometry(feature,boundary);
-  }
-
-  if(type==="Polygon" || type==="MultiPolygon") {
-    const result=clipPolygon(feature,boundary);
-    return result?[result]:[];
-  }
-
-  return [];
-}
-
-function clipFeatureCollection(collection,boundary) {
-  const result=[];
-
-  (collection.features||[]).forEach(feature=>{
-    result.push(...clipFeature(feature,boundary));
-  });
-
-  return featureCollection(result);
-}
-
-/* =========================================================
-   7. OVERPASS QUERY AND OSM GEOMETRY CONVERSION
-========================================================= */
-
-function getSelectedBbox() {
-  if(!selectedBoundary) return null;
-  return turf.bbox(selectedBoundary);
-}
-
-function buildOverpassQuery(bbox,types) {
-  const [west,south,east,north]=bbox;
-  const box=`(${south},${west},${north},${east})`;
-
-  const statements=[];
-
-  if(types.includes("roads")) {
-    statements.push(`way["highway"]${box};`);
-  }
-
-  if(types.includes("buildings")) {
-    statements.push(`way["building"]${box};`);
-  }
-
-  if(types.includes("waterways")) {
-    statements.push(`way["waterway"]${box};`);
-  }
-
-  if(types.includes("amenities")) {
-    statements.push(`node["amenity"]${box};`);
-    statements.push(`node["shop"]${box};`);
-    statements.push(`node["tourism"]${box};`);
-  }
-
-  return `[out:json][timeout:60];(${statements.join("")});out body geom;`;
-}
-
-async function fetchOverpass(query,signal) {
-  let lastError=null;
-
-  for(const endpoint of OVERPASS_ENDPOINTS) {
-    try {
-      const response=await fetch(endpoint,{
-        method:"POST",
-        headers:{"Content-Type":"application/x-www-form-urlencoded"},
-        body:"data="+encodeURIComponent(query),
-        signal
-      });
-
-      if(!response.ok) {
-        throw new Error(endpoint+" returned HTTP "+response.status);
-      }
-
-      return await response.json();
-    } catch(err) {
-      if(err.name==="AbortError") throw err;
-      lastError=err;
-      console.warn("Overpass endpoint failed:",endpoint,err);
-    }
-  }
-
-  throw lastError || new Error("All Overpass endpoints failed.");
-}
-
-function osmElementToFeature(element) {
-  const tags=element.tags||{};
-  const props={
-    ...tags,
-    osm_id:element.id,
-    osm_type:element.type,
-    source:"OpenStreetMap"
-  };
-
-  if(element.type==="node" && element.lat!==undefined) {
-    return turf.point([element.lon,element.lat],props);
-  }
-
-  if(element.type!=="way" || !Array.isArray(element.geometry)) return null;
-
-  const coords=element.geometry.map(p=>[p.lon,p.lat]);
-  if(coords.length<2) return null;
-
-  const first=coords[0];
-  const last=coords[coords.length-1];
-
-  const closed=
-    first[0]===last[0] && first[1]===last[1];
-
-  if(tags.building && closed && coords.length>=4) {
-    try {
-      return turf.polygon([coords],props);
-    } catch(e) {
-      return null;
-    }
-  }
-
-  return turf.lineString(coords,props);
-}
-
-/* =========================================================
-   8. RUN SELECTED AREA ANALYSIS
-========================================================= */
+/* ======================================================
+   RUN ANALYSIS
+====================================================== */
 
 $("runBtn").addEventListener("click",runAnalysis);
 
-async function runAnalysis() {
-  if(!selectedBoundary || !selectedEAs.length) {
-    setStatus("runStatus","Select an LGA or smaller administrative area first.","warn");
-    return;
-  }
+async function runAnalysis(){
+ if(!boundary||!selectedEAs.length){
+  status("runStatus","Select an administrative area first.","warn");
+  return;
+ }
 
-  if(currentRequest) currentRequest.abort();
+ if(controller)controller.abort();
+ controller=new AbortController();
+ const signal=controller.signal;
 
-  currentRequest=new AbortController();
-  const signal=currentRequest.signal;
+ clearResults(false);
+ $("runBtn").disabled=true;
 
-  clearExtracted(false);
-  $("runBtn").disabled=true;
+ try{
+  const types=[...document.querySelectorAll(".osm:checked")].map(x=>x.value);
+  if(!types.length)throw new Error("Select at least one OSM category.");
 
-  try {
-    const types=[...document.querySelectorAll(".osm-type:checked")]
-      .map(x=>x.value);
+  const elements=await fetchAllTiles(types,signal);
+  if(signal.aborted)return;
 
-    if(!types.length) {
-      throw new Error("Select at least one OSM feature category.");
-    }
-
-    const bbox=getSelectedBbox();
-    const query=buildOverpassQuery(bbox,types);
-
-    setLoading("runStatus","Querying OpenStreetMap using the selected area's bounding box. Exact polygon clipping will follow.");
-
-    const osm=await fetchOverpass(query,signal);
-
-    if(signal.aborted) return;
-
-    const raw={
-      roads:[],
-      buildings:[],
-      amenities:[],
-      waterways:[]
-    };
-
-    for(const element of (osm.elements||[])) {
-      const feature=osmElementToFeature(element);
-      if(!feature) continue;
-
-      const p=feature.properties||{};
-      const g=feature.geometry;
-      const isPoint=g.type==="Point";
-
-      if(isPoint) {
-        if(p.amenity || p.shop || p.tourism) raw.amenities.push(feature);
-        continue;
-      }
-
-      if(p.building) {
-        raw.buildings.push(feature);
-      } else if(p.waterway) {
-        raw.waterways.push(feature);
-      } else if(p.highway) {
-        raw.roads.push(feature);
-      }
-    }
-
-    setLoading("runStatus","Clipping OSM features to the selected EA boundary. Features outside the selected polygon are being discarded.");
-
-    extracted.roads=raw.roads.flatMap(f=>clipFeature(f,selectedBoundary));
-    extracted.buildings=raw.buildings.flatMap(f=>clipFeature(f,selectedBoundary));
-    extracted.amenities=raw.amenities.flatMap(f=>clipFeature(f,selectedBoundary));
-    extracted.waterways=raw.waterways.flatMap(f=>clipFeature(f,selectedBoundary));
-
-    if(signal.aborted) return;
-
-    updateMapData();
-    updateAnalytics();
-
-    const total=
-      extracted.roads.length+
-      extracted.buildings.length+
-      extracted.amenities.length+
-      extracted.waterways.length;
-
-    setStatus(
-      "runStatus",
-      "Analysis completed. "+fmt(total)+" clipped features retained inside the selected boundary. Raw OSM elements received: "+fmt((osm.elements||[]).length)+".",
-      "good"
-    );
-
-  } catch(err) {
-    if(err.name==="AbortError") {
-      setStatus("runStatus","Previous request cancelled because the selected area changed.","warn");
-    } else {
-      console.error(err);
-      setStatus("runStatus","Analysis failed: "+err.message+". Try again later or choose a smaller administrative area.","error");
-    }
-  } finally {
-    $("runBtn").disabled=!selectedBoundary;
-    currentRequest=null;
-  }
-}
-
-/* =========================================================
-   9. UPLOADED GEOJSON: FILTER AND CLIP
-========================================================= */
-
-$("uploadGeojson").addEventListener("change",async event=>{
-  const file=event.target.files[0];
-  if(!file) return;
-
-  if(!selectedBoundary) {
-    setStatus("uploadStatus","Select an administrative area before uploading spatial data.","warn");
-    event.target.value="";
-    return;
-  }
-
-  try {
-    setLoading("uploadStatus","Reading and clipping uploaded GeoJSON.");
-
-    const text=await file.text();
-    const json=JSON.parse(text);
-
-    const collection=json.type==="FeatureCollection"
-      ? json
-      : json.type==="Feature"
-        ? featureCollection([json])
-        : null;
-
-    if(!collection) throw new Error("Unsupported GeoJSON structure.");
-
-    extracted.uploaded=clipFeatureCollection(collection,selectedBoundary).features;
-
-    updateMapData();
-    updateAnalytics();
-
-    setStatus(
-      "uploadStatus",
-      "Uploaded "+file.name+". Retained "+fmt(extracted.uploaded.length)+" clipped features inside the selected boundary.",
-      "good"
-    );
-
-  } catch(err) {
-    console.error(err);
-    setStatus("uploadStatus","Upload error: "+err.message,"error");
-  }
-});
-
-/* =========================================================
-   10. MAP UPDATE
-========================================================= */
-
-function updateMapData() {
-  roadsLayer.clearLayers();
-  buildingsLayer.clearLayers();
-  amenitiesLayer.clearLayers();
-  waterLayer.clearLayers();
-  uploadedLayer.clearLayers();
-
-  roadsLayer.addData(featureCollection(extracted.roads));
-  buildingsLayer.addData(featureCollection(extracted.buildings));
-  amenitiesLayer.addData(featureCollection(extracted.amenities));
-  waterLayer.addData(featureCollection(extracted.waterways));
-  uploadedLayer.addData(featureCollection(extracted.uploaded));
-
-  refreshMapLayers();
-}
-
-/* =========================================================
-   11. ANALYTICS AND CHARTS
-========================================================= */
-
-function updateAnalytics() {
-  const roadCount=extracted.roads.length;
-  const buildingCount=extracted.buildings.length;
-  const amenityCount=extracted.amenities.length;
-  const waterCount=extracted.waterways.length;
-
-  let roadLength=0;
-  extracted.roads.forEach(f=>{
-    try {
-      roadLength+=turf.length(f,{units:"kilometers"});
-    } catch(e) {}
-  });
-
-  $("roadsKpi").textContent=fmt(roadCount);
-  $("roadLengthKpi").textContent=fmt(roadLength)+" km";
-  $("buildingsKpi").textContent=fmt(buildingCount);
-  $("amenitiesKpi").textContent=fmt(amenityCount);
-
-  updateCharts({
-    roads:roadCount,
-    buildings:buildingCount,
-    amenities:amenityCount,
-    waterways:waterCount
-  });
-
-  updateInterpretation(roadLength);
-}
-
-function updateCharts(values) {
-  const labels=["Roads","Buildings","Amenities","Waterways"];
-  const counts=[
-    values.roads,
-    values.buildings,
-    values.amenities,
-    values.waterways
-  ];
-
-  if(featureChart) featureChart.destroy();
-
-  featureChart=new Chart($("featureChart"),{
-    type:"bar",
-    data:{
-      labels,
-      datasets:[{
-        label:"Clipped OSM features",
-        data:counts,
-        backgroundColor:["#2563eb","#f59e0b","#16a34a","#06b6d4"],
-        borderRadius:5
-      }]
-    },
-    options:{
-      responsive:true,
-      maintainAspectRatio:false,
-      plugins:{legend:{display:false}},
-      scales:{
-        y:{beginAtZero:true,ticks:{precision:0}},
-        x:{grid:{display:false}}
-      }
-    }
-  });
-
-  const roadClasses={};
-  extracted.roads.forEach(f=>{
-    const type=f.properties?.highway || "unclassified";
-    roadClasses[type]=(roadClasses[type]||0)+1;
-  });
-
-  const roadLabels=Object.keys(roadClasses);
-  const roadValues=Object.values(roadClasses);
-
-  if(roadChart) roadChart.destroy();
-
-  roadChart=new Chart($("roadChart"),{
-    type:"doughnut",
-    data:{
-      labels:roadLabels.length?roadLabels:["No road data"],
-      datasets:[{
-        data:roadValues.length?roadValues:[1],
-        backgroundColor:[
-          "#1d4ed8","#2563eb","#60a5fa",
-          "#93c5fd","#0c1c8c","#64748b",
-          "#a5b4fc","#38bdf8"
-        ]
-      }]
-    },
-    options:{
-      responsive:true,
-      maintainAspectRatio:false,
-      plugins:{
-        legend:{
-          position:"bottom",
-          labels:{boxWidth:10,font:{size:9}}
-        }
-      }
-    }
-  });
-}
-
-function updateInterpretation(roadLength=0) {
-  const lga=$("lgaSelect").value;
-  const district=$("districtSelect").value;
-  const ward=$("wardSelect").value;
-  const ea=$("eaSelect").value;
-
-  if(!lga) {
-    $("interpretation").textContent="Select an administrative area to begin.";
-    return;
-  }
-
-  const level=ea?"EA":ward?"Ward":district?"District":"LGA";
-  const name=ea || ward || district || lga;
-
-  $("interpretation").textContent=
-    "Current study area: "+level+" "+name+". "+
-    "The EA dataset contributes "+fmt(selectedEAs.length)+" selected EA polygons. "+
-    "The road network currently contains "+fmt(extracted.roads.length)+
-    " clipped line segments, representing approximately "+fmt(roadLength)+
-    " km within the selected boundary. "+
-    "Building and amenity counts describe only the OpenStreetMap features returned and retained after spatial filtering. "+
-    "These figures should not be interpreted as a complete national or official infrastructure inventory.";
-}
-
-/* =========================================================
-   12. CLEAR, RESET AND MAP CONTROLS
-========================================================= */
-
-function clearExtracted(update=true) {
-  extracted={
-    roads:[],
-    buildings:[],
-    amenities:[],
-    waterways:[],
-    uploaded:[]
+  const raw={
+   roads:[],buildings:[],amenities:[],waterways:[]
   };
 
-  if(update) {
-    updateMapData();
-    updateAnalytics();
-  } else {
-    roadsLayer.clearLayers();
-    buildingsLayer.clearLayers();
-    amenitiesLayer.clearLayers();
-    waterLayer.clearLayers();
-    uploadedLayer.clearLayers();
+  elements.forEach(el=>{
+   const f=osmToFeature(el);
+   if(!f)return;
+   const p=f.properties||{};
 
-    $("roadsKpi").textContent="0";
-    $("roadLengthKpi").textContent="0 km";
-    $("buildingsKpi").textContent="0";
-    $("amenitiesKpi").textContent="0";
+   if(f.geometry.type==="Point"){
+    if(p.amenity||p.shop||p.tourism)raw.amenities.push(f);
+    return;
+   }
+
+   if(p.building)raw.buildings.push(f);
+   else if(p.waterway)raw.waterways.push(f);
+   else if(p.highway)raw.roads.push(f);
+  });
+
+  rawCounts={
+   roads:raw.roads.length,
+   buildings:raw.buildings.length,
+   amenities:raw.amenities.length,
+   waterways:raw.waterways.length
+  };
+
+  rawRoadLength=raw.roads.reduce((sum,f)=>{
+   try{return sum+turf.length(f,{units:"kilometers"});}
+   catch(e){return sum;}
+  },0);
+
+  $("rawRoads").textContent=number(rawCounts.roads);
+  $("rawRoadLength").textContent=number(rawRoadLength)+" km";
+
+  loading("runStatus","Clipping roads, buildings and waterways to the selected polygon.");
+
+  data.roads=raw.roads.flatMap(f=>clipLine(f,boundary));
+
+  data.buildings=raw.buildings.flatMap(f=>{
+   const result=clipPolygon(f,boundary);
+   if(!result)return [];
+   result.properties={...(f.properties||{})};
+   return [result];
+  });
+
+  data.amenities=raw.amenities.filter(f=>pointInside(f,boundary));
+
+  data.waterways=raw.waterways.flatMap(f=>clipLine(f,boundary));
+
+  if(signal.aborted)return;
+
+  updateMap();
+  updateAnalytics();
+
+  const clippedRoadKm=data.roads.reduce((sum,f)=>{
+   try{return sum+turf.length(f,{units:"kilometers"});}
+   catch(e){return sum;}
+  },0);
+
+  $("clipRoads").textContent=number(data.roads.length);
+  $("clipRoadLength").textContent=number(clippedRoadKm)+" km";
+
+  if(raw.roads.length===0){
+   status("roadStatus","No raw road ways were returned by Overpass. Try again later, select a smaller area, or check the Overpass service.","warn");
+  }else if(data.roads.length===0){
+   status("roadStatus","Overpass returned "+number(raw.roads.length)+" road ways, but none were retained inside the selected boundary. Check the EA boundary geometry and OSM coverage.","warn");
+  }else{
+   status("roadStatus","Success: "+number(raw.roads.length)+" raw OSM road ways produced "+number(data.roads.length)+" internal road segments.","good");
   }
+
+  const total=data.roads.length+data.buildings.length+data.amenities.length+data.waterways.length;
+
+  status("runStatus",
+   "Analysis completed. "+number(total)+" clipped features retained from "+number(elements.length)+" unique raw OSM elements.",
+   "good"
+  );
+
+ }catch(e){
+  if(e.name==="AbortError"){
+   status("runStatus","Request cancelled because the selected area changed.","warn");
+  }else{
+   console.error(e);
+   status("runStatus","Extraction error: "+e.message+". The Overpass service may be busy. Try again.","error");
+   status("roadStatus","Road extraction did not complete. See the analysis error above.","error");
+  }
+ }finally{
+  $("runBtn").disabled=!boundary;
+  controller=null;
+ }
+}
+
+/* ======================================================
+   UPLOAD AND CLIP GEOJSON
+====================================================== */
+
+$("upload").addEventListener("change",async e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+
+ if(!boundary){
+  status("uploadStatus","Select an area before uploading.","warn");
+  return;
+ }
+
+ try{
+  const json=JSON.parse(await file.text());
+  const collection=json.type==="FeatureCollection"?json:
+   json.type==="Feature"?fc([json]):null;
+
+  if(!collection)throw new Error("Invalid GeoJSON.");
+
+  data.uploaded=collection.features.flatMap(f=>clipFeature(f,boundary));
+
+  updateMap();
+  updateAnalytics();
+
+  status("uploadStatus","Uploaded "+file.name+". Retained "+number(data.uploaded.length)+" clipped features.","good");
+ }catch(err){
+  status("uploadStatus","Upload failed: "+err.message,"error");
+ }
+});
+
+/* ======================================================
+   ANALYTICS
+====================================================== */
+
+function updateAnalytics(){
+ const roadKm=data.roads.reduce((s,f)=>{
+  try{return s+turf.length(f,{units:"kilometers"});}catch(e){return s;}
+ },0);
+
+ $("roadCount").textContent=number(data.roads.length);
+ $("roadKm").textContent=number(roadKm)+" km";
+ $("buildingCount").textContent=number(data.buildings.length);
+ $("amenityCount").textContent=number(data.amenities.length);
+
+ const counts=[
+  data.roads.length,
+  data.buildings.length,
+  data.amenities.length,
+  data.waterways.length
+ ];
+
+ if(featureChart)featureChart.destroy();
+ featureChart=new Chart($("featureChart"),{
+  type:"bar",
+  data:{
+   labels:["Roads","Buildings","Amenities","Waterways"],
+   datasets:[{
+    data:counts,
+    backgroundColor:["#2563eb","#f59e0b","#16a34a","#06b6d4"],
+    borderRadius:5
+   }]
+  },
+  options:{
+   responsive:true,maintainAspectRatio:false,
+   plugins:{legend:{display:false}},
+   scales:{y:{beginAtZero:true,ticks:{precision:0}}}
+  }
+ });
+
+ const classes={};
+ const lengths={};
+
+ data.roads.forEach(f=>{
+  const cls=f.properties?.highway||"unclassified";
+  classes[cls]=(classes[cls]||0)+1;
+  try{lengths[cls]=(lengths[cls]||0)+turf.length(f,{units:"kilometers"});}
+  catch(e){}
+ });
+
+ const labels=Object.keys(classes);
+ const values=Object.values(classes);
+
+ if(roadChart)roadChart.destroy();
+ roadChart=new Chart($("roadChart"),{
+  type:"doughnut",
+  data:{
+   labels:labels.length?labels:["No road data"],
+   datasets:[{
+    data:values.length?values:[1],
+    backgroundColor:["#1d4ed8","#2563eb","#60a5fa","#93c5fd","#0c1c8c","#64748b","#38bdf8"]
+   }]
+  },
+  options:{
+   responsive:true,maintainAspectRatio:false,
+   plugins:{legend:{position:"bottom",labels:{font:{size:9},boxWidth:10}}}
+  }
+ });
+
+ const tbody=$("roadTable");
+ tbody.innerHTML="";
+
+ if(!labels.length){
+  tbody.innerHTML="<tr><td colspan='3'>No road data.</td></tr>";
+ }else{
+  labels.sort((a,b)=>classes[b]-classes[a]).forEach(cls=>{
+   const tr=document.createElement("tr");
+   tr.innerHTML="<td>"+esc(cls)+"</td><td>"+number(classes[cls])+"</td><td>"+number(lengths[cls]||0)+"</td>";
+   tbody.appendChild(tr);
+  });
+ }
+
+ $("interpretation").textContent=
+  "The selected area contains "+number(selectedEAs.length)+
+  " EA polygons. The OSM extraction returned "+number(rawCounts.roads)+
+  " raw road ways and retained "+number(data.roads.length)+
+  " clipped internal road segments, with a calculated internal length of "+
+  number(roadKm)+" km. Buildings, amenities and waterways are similarly restricted to the selected area. These are mapped OSM records, not an official complete inventory.";
+}
+
+/* ======================================================
+   CLEAR AND EXPORT
+====================================================== */
+
+function clearResults(refresh=true){
+ data={roads:[],buildings:[],amenities:[],waterways:[],uploaded:[]};
+ rawCounts={roads:0,buildings:0,amenities:0,waterways:0};
+ rawRoadLength=0;
+
+ $("rawRoads").textContent="0";
+ $("clipRoads").textContent="0";
+ $("rawRoadLength").textContent="0 km";
+ $("clipRoadLength").textContent="0 km";
+
+ if(refresh){
+  updateMap();
+  updateAnalytics();
+ }
 }
 
 $("clearBtn").addEventListener("click",()=>{
-  clearExtracted(true);
-  setStatus("runStatus","Extracted features cleared. The selected boundary remains active.","warn");
+ clearResults(true);
+ status("runStatus","Extracted data cleared. Selected boundary remains active.");
+ status("roadStatus","No road extraction has been performed.");
 });
 
 $("fitBtn").addEventListener("click",()=>{
-  if(boundaryLayer.getBounds().isValid()) {
-    map.fitBounds(boundaryLayer.getBounds(),{padding:[20,20]});
-  }
+ if(boundaryLayer.getBounds().isValid()){
+  map.fitBounds(boundaryLayer.getBounds(),{padding:[20,20]});
+ }
 });
 
-$("resetBtn").addEventListener("click",()=>{
-  if(currentRequest) currentRequest.abort();
-
-  $("lgaSelect").value="";
-  $("districtSelect").innerHTML='<option value="">All districts</option>';
-  $("wardSelect").innerHTML='<option value="">All wards</option>';
-  $("eaSelect").innerHTML='<option value="">All EAs</option>';
-
-  $("districtSelect").disabled=true;
-  $("wardSelect").disabled=true;
-  $("eaSelect").disabled=true;
-  $("runBtn").disabled=true;
-
-  selectedEAs=[];
-  selectedBoundary=null;
-
-  boundaryLayer.clearLayers();
-  clearExtracted(false);
-  resetProfile();
-
-  $("mapTitle").textContent="THE GAMBIA | SELECT AN ADMINISTRATIVE AREA";
-  $("analyticsSubtitle").textContent="Statistics will update from the selected EA boundary and clipped spatial features.";
-
-  setStatus("selectionStatus","Select an LGA to begin.");
-  setStatus("runStatus","Load the EA dataset and select an LGA before running the analysis.");
-
-  map.setView([13.45,-15.45],8);
-});
-
-/* =========================================================
-   13. EXPORT CLIPPED RESULTS
-========================================================= */
-
-function downloadJSON(data,filename) {
-  const blob=new Blob(
-    [JSON.stringify(data,null,2)],
-    {type:"application/geo+json"}
-  );
-
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;
-  a.download=filename;
-  a.click();
-  URL.revokeObjectURL(url);
+function download(dataObj,name){
+ const blob=new Blob([JSON.stringify(dataObj,null,2)],{type:"application/geo+json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download=name;a.click();
+ URL.revokeObjectURL(url);
 }
 
-$("exportBtn").addEventListener("click",()=>{
-  if(!selectedBoundary) {
-    alert("Select an administrative area first.");
-    return;
-  }
-
-  const all=[
-    ...extracted.roads,
-    ...extracted.buildings,
-    ...extracted.amenities,
-    ...extracted.waterways,
-    ...extracted.uploaded
-  ];
-
-  const output=featureCollection(all);
-  output.properties={
-    application:"SILKYSINGZ GEOAI | The Gambia Spatial Intelligence",
-    selected_lga:$("lgaSelect").value,
-    selected_district:$("districtSelect").value,
-    selected_ward:$("wardSelect").value,
-    selected_ea:$("eaSelect").value,
-    feature_count:all.length,
-    spatial_filter:"Clipped or retained within selected EA polygon boundary"
-  };
-
-  downloadJSON(output,"Gambia_Selected_Area_Spatial_Data.geojson");
+$("exportGeo").addEventListener("click",()=>{
+ if(!boundary){alert("Select an area first.");return;}
+ const features=[
+  ...data.roads,...data.buildings,...data.amenities,
+  ...data.waterways,...data.uploaded
+ ];
+ const out=fc(features);
+ out.properties={
+  application:"SILKYSINGZ GEOAI",
+  selected_lga:$("lga").value,
+  selected_district:$("district").value,
+  selected_ward:$("ward").value,
+  selected_ea:$("ea").value,
+  spatial_filter:"Selected EA polygon boundary"
+ };
+ download(out,"Gambia_Selected_Area_Spatial_Data.geojson");
 });
 
-$("exportEAButton").addEventListener("click",()=>{
-  if(!selectedEAs.length) {
-    alert("Select an administrative area first.");
-    return;
-  }
-
-  downloadJSON(
-    featureCollection(selectedEAs),
-    "Gambia_Selected_Area_EAs.geojson"
-  );
+$("exportEA").addEventListener("click",()=>{
+ if(!selectedEAs.length){alert("Select an area first.");return;}
+ download(fc(selectedEAs),"Gambia_Selected_Area_EAs.geojson");
 });
 
-/* =========================================================
-   14. STARTUP
-========================================================= */
+/* ======================================================
+   STARTUP
+====================================================== */
 
 window.addEventListener("load",()=>{
-  map.invalidateSize();
-  console.log("SILKYSINGZ GEOAI | Spatial Intelligence ready.");
-  console.log("EA source:",EA_URL);
+ map.invalidateSize();
+ console.log("SILKYSINGZ GEOAI ready.");
+ console.log("EA data source:",EA_URL);
 });
 </script>
 </body>
