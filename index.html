@@ -162,7 +162,7 @@ th{color:var(--muted)}
 
   <div class="footer">
    Produced by Ansu Singhateh<br>
-   GIS Analyst | GIS / Cartography Unit<br>
+   GIS Analyst | GIS-Cartography Unit<br>
    Gambia Bureau of Statistics<br>
    SILKYSINGZ GEOAI • Research and educational use
   </div>
@@ -300,8 +300,8 @@ const base={
   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:19})
  ]),
  terrain:L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Terrain_Base/MapServer/tile/{z}/{y}/{x}",{maxZoom:13}),
- light:L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",{maxZoom:20}),
- dark:L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",{maxZoom:20})
+ light:L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=cb1_5hhb_1_8dda287f1ba21da300e7b42c",{maxZoom:20}),
+ dark:L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=cb1_5hhb_1_8dda287f1ba21da300e7b42c",{maxZoom:20})
 };
 
 let currentBase=base.osm.addTo(map);
